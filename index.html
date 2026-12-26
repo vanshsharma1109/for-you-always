@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Something for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Fredoka,system-ui,sans-serif;color:#fff4fb;background:linear-gradient(#17103f,#4a2373 60%,#b5528f) fixed;min-height:100vh;overflow-x:hidden;text-align:center}
+canvas{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px}
+h1{font:600 clamp(2.6rem,11vw,5rem)/1.05 Caveat,cursive;text-shadow:0 0 24px #ff9fd0}
+p{font-size:1.1rem;max-width:32ch;line-height:1.5}
+[hidden]{display:none!important}
+#clock{display:flex;gap:10px}
+#clock div{width:72px;padding:14px 0;background:#ffffff1c;border-radius:50% 50% 45% 45%;font-size:.8rem}
+#clock b{display:block;font-size:1.8rem}
+#jar{background:none;border:0;cursor:pointer;width:min(240px,65vw);position:relative;height:290px}
+#jar:focus-visible{outline:3px dashed #ffe27a;border-radius:30px}
+.lid{position:absolute;top:0;left:18%;width:64%;height:38px;background:#ff8fb8;border-radius:12px}
+.glass{position:absolute;top:34px;inset-inline:0;bottom:0;border:4px solid #ffffffaa;border-radius:40px 40px 70px 70px;background:#ffffff14;box-shadow:0 0 50px #ffb6e099,inset 0 0 30px #fff5;overflow:hidden}
+.glass i{position:absolute;font-style:normal;font-size:30px;animation:bob 3s ease-in-out infinite alternate}
+.face{position:absolute;top:120px;inset-inline:0;font-size:2rem;color:#fff}
+@keyframes bob{to{transform:translateY(-12px) rotate(14deg)}}
+.wiggle{animation:w .5s}
+@keyframes w{25%{transform:rotate(-7deg)}60%{transform:rotate(7deg)}}
+#note{font:600 1.8rem/1.25 Caveat,cursive;color:#4a2373;background:#fff6d9;padding:22px;border-radius:6px;width:min(340px,100%);min-height:120px;display:grid;place-items:center;transform:rotate(-1.5deg);box-shadow:0 10px 30px #0005}
+.pop{animation:pop .4s}
+@keyframes pop{from{scale:.5;opacity:0}}
+h2{font:600 2.2rem Caveat,cursive;margin-top:36px}
+.btn{font:600 1.1rem Fredoka,sans-serif;background:#ff8fb8;color:#3b1150;border:0;border-radius:40px;padding:14px 28px;cursor:pointer}
+#letter{font:600 1.5rem/1.4 Caveat,cursive;background:#fff6d9;color:#4a2373;padding:24px;border-radius:8px;width:min(420px,100%);text-align:left;white-space:pre-line}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:700px}
+.pol{background:#fff;color:#4a2373;padding:10px 10px 6px;width:150px;transform:rotate(-4deg);box-shadow:0 8px 20px #0006;font:600 1.3rem Caveat,cursive}
+.pol:nth-child(even){transform:rotate(4deg)}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pol.vid{width:min(240px,80vw)}
+.pol video{width:100%;max-height:380px;display:block;background:#000}
+.lan{width:74px;height:96px;border:0;cursor:pointer;font-size:1.6rem;border-radius:45% 45% 30% 30%;background:linear-gradient(#ffd36e,#ff7a59);box-shadow:0 0 30px #ffb35c;animation:bob 3s ease-in-out infinite alternate}
+.lan:nth-child(even){animation-delay:-1.5s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <section id="wait" style="display:flex;flex-direction:column;align-items:center;gap:22px">
+    <h1 id="hi"></h1>
+    <p>Something is waiting for you. It opens when the new year does. 🤫</p>
+    <div id="clock"></div>
+  </section>
+  <section id="party" hidden style="display:flex;flex-direction:column;align-items:center;gap:20px">
+    <h1 id="wish"></h1>
+    <p>Tap the jar. Every heart holds a reason.</p>
+    <button id="jar" aria-label="Open a note from the jar">
+      <div class="lid"></div><div class="glass" id="glass"><div class="face">◕ ‿ ◕</div></div>
+    </button>
+    <div id="note" aria-live="polite">Go on, tap it 💗</div>
+    <p id="count"></p>
+    <h2>Our little moments 🐶💞</h2>
+    <div class="row">
+      <figure class="pol vid"><video src="video1.mp4#t=0.5" controls playsinline preload="metadata"></video>this one 🥰</figure>
+      <figure class="pol vid"><video src="video2.mp4#t=0.5" controls playsinline preload="metadata"></video>us, but puppies</figure>
+      <figure class="pol vid"><video src="video3.mp4#t=0.5" controls playsinline preload="metadata"></video>thumbs up 🐾</figure>
+    </div>
+    <h2>A letter for you</h2>
+    <button class="btn" id="seal">💌 Break the seal</button>
+    <div id="letter" hidden></div>
+    <h2 id="memTitle" hidden>Us</h2>
+    <div class="row" id="photos"></div>
+    <h2>Light a lantern</h2>
+    <div class="row" id="lanterns"></div>
+    <p id="lwish" aria-live="polite">Each one holds a wish for your 2027.</p>
+  </section>
+</main>
+<script>
+// ✏️ CHANGE THESE
+const NAME = "Jahnvi";
+const FROM = "yours, Vansh";
+const REASONS = [
+  "The way you laugh makes my whole day better.",
+  "You make ordinary moments feel special.",
+  "You care about people so gently.",
+  "I can be completely myself with you.",
+  "Your smile. That's it. That's the reason.",
+  "You believe in me even when I don't.",
+  "Talking to you feels like coming home.",
+  "I want every new year to start with you."
+];
+const LETTER = "Jahnvi,\n\nAnother year is here, and you are still my favourite part of it. Thank you for every laugh, every hug and every ordinary day you made special.\n\nLet the past be past. I hope you can try to forget my mistakes. This new year, my foremost resolution is to be the best guy I can possibly be for you.\n\nA little poem for you:\n\nThe old year folds its tired wings,\nthe new one knocks, and softly sings.\nI don't need much from all it brings,\njust you, and all your little things.\n\nSo here's my hand, and here's my heart,\na gentler, truer, brand new start.\n\nI can't wait for all the ones ahead.";
+// Upload these photos next to index.html (missing ones are skipped)
+const PHOTOS = [["photo1.jpg","our first"],["photo2.jpg","my favourite"],["photo3.jpg","more of this"]];
+const WISHES = ["May you sleep well and worry less.","May your biggest dream move closer.","May we go somewhere new together.","May you see yourself the way I see you.","May this year be gentle with you."];
+const UNLOCK = new Date(2027, 0, 1, 0, 0, 0); // midnight on her device
+
+const $ = id => document.getElementById(id);
+$("hi").textContent = "Hey, " + NAME;
+$("wish").textContent = "Happy New Year, " + NAME + "!";
+
+const glass = $("glass");
+for (let i = 0; i < 14; i++) {
+  const h = document.createElement("i");
+  h.textContent = ["💗","💖","✨","💌","🌸"][i % 5];
+  h.style.cssText = `left:${8 + (i*37)%74}%;bottom:${5 + (i%5)*9}%;animation-delay:-${i*.4}s`;
+  glass.append(h);
+}
+
+let left = [], seen = 0;
+$("jar").onclick = () => {
+  if (!left.length) { left = REASONS.map((t,i)=>i).sort(()=>Math.random()-.5); seen = 0; }
+  const note = $("note");
+  note.textContent = REASONS[left.pop()];
+  seen++;
+  $("count").textContent = seen === REASONS.length ? "That's all of them, " + FROM + " 💞" : seen + " of " + REASONS.length + " reasons";
+  for (const [el,c] of [[note,"pop"],[$("jar"),"wiggle"]]) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+  burst(innerWidth/2, innerHeight*.4, 30);
+};
+
+$("seal").onclick = () => {
+  $("seal").hidden = true; const el = $("letter"); el.hidden = false;
+  const full = LETTER + "\n\n" + FROM; let i = 0;
+  const t = setInterval(() => { el.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(t); }, 35);
+};
+for (const [src, cap] of PHOTOS) {
+  const img = new Image();
+  const fig = document.createElement("figure"); fig.className = "pol"; fig.hidden = true;
+  img.onload = () => { fig.hidden = false; $("memTitle").hidden = false; };
+  img.alt = cap; img.src = src; fig.append(img, cap); $("photos").append(fig);
+}
+WISHES.forEach(w => {
+  const b = document.createElement("button"); b.className = "lan"; b.textContent = "🏮"; b.setAttribute("aria-label", "Open a wish");
+  b.onclick = e => { $("lwish").textContent = w; burst(e.clientX, e.clientY, 40); };
+  $("lanterns").append(b);
+});
+document.querySelectorAll("video").forEach(v => v.onplay = () => document.querySelectorAll("video").forEach(o => o !== v && o.pause()));
+addEventListener("pointerdown", e => { if (!e.target.closest("button,video")) burst(e.clientX, e.clientY, 20); });
+
+const cv = $("sky"), x = cv.getContext("2d");
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener("resize", size);
+const stars = Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*6]);
+let bits = [];
+function burst(px, py, n=70){
+  const hue = Math.random()*360;
+  for (let i=0;i<n;i++){ const a=Math.random()*6.28, s=Math.random()*5+1;
+    bits.push({x:px,y:py,dx:Math.cos(a)*s,dy:Math.sin(a)*s,life:1,c:`hsl(${hue+Math.random()*40},100%,75%)`}); }
+}
+function draw(t){
+  x.clearRect(0,0,cv.width,cv.height);
+  x.fillStyle="#fff";
+  for (const [a,b,p] of stars){ x.globalAlpha=.3+.3*Math.sin(t/600+p); x.fillRect(a*cv.width,b*cv.height,2,2); }
+  bits = bits.filter(p=>p.life>0);
+  for (const p of bits){ p.x+=p.dx; p.y+=p.dy; p.dy+=.05; p.dx*=.98; p.life-=.014;
+    x.globalAlpha=Math.max(p.life,0); x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,2.6,0,6.3); x.fill(); }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+let open = false;
+function tick(){
+  const ms = UNLOCK - new Date();
+  if (ms <= 0 || location.search.includes("preview")) {
+    if (open) return;
+    open = true; $("wait").hidden = true; $("party").hidden = false;
+    const boom = () => burst(Math.random()*innerWidth, Math.random()*innerHeight*.6);
+    for (let i=0;i<8;i++) setTimeout(boom, i*350);
+    setInterval(() => document.hidden || boom(), 2200);
+    return;
+  }
+  const s = Math.ceil(ms/1000);
+  $("clock").innerHTML = [[s/86400,"days"],[s/3600%24,"hours"],[s/60%60,"mins"],[s%60,"secs"]]
+    .map(([v,l])=>`<div><b>${Math.floor(v)}</b>${l}</div>`).join("");
+}
+tick(); setInterval(tick, 500);
+</script>
+</body>
+</html>
