@@ -18,10 +18,17 @@ p{font-size:1.1rem;max-width:32ch;line-height:1.5}
 #clock b{display:block;font-size:1.8rem}
 #jar{background:none;border:0;cursor:pointer;width:min(240px,65vw);position:relative;height:290px}
 #jar:focus-visible{outline:3px dashed #ffe27a;border-radius:30px}
-.lid{position:absolute;top:0;left:18%;width:64%;height:38px;background:#ff8fb8;border-radius:12px}
-.glass{position:absolute;top:34px;inset-inline:0;bottom:0;border:4px solid #ffffffaa;border-radius:40px 40px 70px 70px;background:#ffffff14;box-shadow:0 0 50px #ffb6e099,inset 0 0 30px #fff5;overflow:hidden}
-.glass i{position:absolute;font-style:normal;font-size:30px;animation:bob 3s ease-in-out infinite alternate}
-.face{position:absolute;top:120px;inset-inline:0;font-size:2rem;color:#fff}
+.lid{position:absolute;top:8px;left:22%;width:56%;height:36px;background:#e8b98a;border-radius:16px 16px 8px 8px;box-shadow:inset 0 -8px #cf9a6c;z-index:1}
+.lid::after{content:"🎀";position:absolute;top:8px;left:0;right:0;font-size:52px;line-height:1}
+.glass{position:absolute;top:40px;inset-inline:0;bottom:6px;border:6px solid #fff;border-radius:44% 44% 48% 48%/30% 30% 46% 46%;background:linear-gradient(#ffe3f1cc,#ffb3d6cc);box-shadow:0 0 45px #ff9fd0,inset 14px 10px 0 -4px #fff8;overflow:hidden}
+.glass i{position:absolute;font-style:normal;font-size:28px;animation:bob 3s ease-in-out infinite alternate}
+.face{position:absolute;top:70px;left:50%;width:130px;height:70px;transform:translateX(-50%);z-index:1}
+.face b{position:absolute;top:8px;width:18px;height:22px;border-radius:50%;background:#4a2348;box-shadow:inset 5px 5px 0 -1px #fff;animation:blink 4s infinite}
+.face b:first-child{left:28px}.face b:nth-child(2){right:28px}
+.face u{position:absolute;top:32px;width:26px;height:14px;border-radius:50%;background:#ff6fa8aa}
+.face u:nth-child(3){left:2px}.face u:nth-child(4){right:2px}
+.face s{position:absolute;top:30px;left:53px;width:24px;height:14px;border-radius:0 0 24px 24px;background:#4a2348}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes bob{to{transform:translateY(-12px) rotate(14deg)}}
 .wiggle{animation:w .5s}
 @keyframes w{25%{transform:rotate(-7deg)}60%{transform:rotate(7deg)}}
@@ -54,7 +61,7 @@ h2{font:600 2.2rem Caveat,cursive;margin-top:36px}
     <h1 id="wish"></h1>
     <p>Tap the jar. Every heart holds a reason.</p>
     <button id="jar" aria-label="Open a note from the jar">
-      <div class="lid"></div><div class="glass" id="glass"><div class="face">◕ ‿ ◕</div></div>
+      <div class="lid"></div><div class="glass" id="glass"><div class="face" aria-hidden="true"><b></b><b></b><u></u><u></u><s></s></div></div>
     </button>
     <div id="note" aria-live="polite">Go on, tap it 💗</div>
     <p id="count"></p>
@@ -102,7 +109,7 @@ const glass = $("glass");
 for (let i = 0; i < 14; i++) {
   const h = document.createElement("i");
   h.textContent = ["💗","💖","✨","💌","🌸"][i % 5];
-  h.style.cssText = `left:${8 + (i*37)%74}%;bottom:${5 + (i%5)*9}%;animation-delay:-${i*.4}s`;
+  h.style.cssText = `left:${8 + (i*37)%74}%;bottom:${4 + (i%4)*7}%;animation-delay:-${i*.4}s`;
   glass.append(h);
 }
 
