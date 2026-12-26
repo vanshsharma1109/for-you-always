@@ -28,6 +28,13 @@ p{font-size:1.1rem;max-width:32ch;line-height:1.5}
 .face u{position:absolute;top:32px;width:26px;height:14px;border-radius:50%;background:#ff6fa8aa}
 .face u:nth-child(3){left:2px}.face u:nth-child(4){right:2px}
 .face s{position:absolute;top:30px;left:53px;width:24px;height:14px;border-radius:0 0 24px 24px;background:#4a2348}
+.ear{position:absolute;top:30px;width:30%;height:125px;background:#b9774f;border-radius:50% 50% 55% 55%;z-index:2;transform-origin:top;transition:transform .2s}
+.ear.l{left:-9%;transform:rotate(24deg)}.ear.r{right:-9%;transform:rotate(-24deg)}
+#jar.wiggle .ear.l{transform:rotate(45deg)}#jar.wiggle .ear.r{transform:rotate(-45deg)}
+.lid::after{left:auto;right:-14px;top:-14px;font-size:44px}
+.nose{position:absolute;left:49px;top:30px;width:32px;height:22px;border-radius:45% 45% 55% 55%;background:#3a1c2e;z-index:1}
+.face s{top:52px;left:52px;width:26px;height:20px;background:#ff6f91;transition:height .2s}
+#jar.wiggle .face s{height:38px}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes bob{to{transform:translateY(-12px) rotate(14deg)}}
 .wiggle{animation:w .5s}
@@ -60,8 +67,8 @@ h2{font:600 2.2rem Caveat,cursive;margin-top:36px}
   <section id="party" hidden style="display:flex;flex-direction:column;align-items:center;gap:20px">
     <h1 id="wish"></h1>
     <p>Tap the jar. Every heart holds a reason.</p>
-    <button id="jar" aria-label="Open a note from the jar">
-      <div class="lid"></div><div class="glass" id="glass"><div class="face" aria-hidden="true"><b></b><b></b><u></u><u></u><s></s></div></div>
+    <button id="jar" aria-label="Open a note from the puppy jar">
+      <span class="ear l"></span><span class="ear r"></span><div class="lid"></div><div class="glass" id="glass"><div class="face" aria-hidden="true"><b></b><b></b><u></u><u></u><s></s><span class="nose"></span></div></div>
     </button>
     <div id="note" aria-live="polite">Go on, tap it 💗</div>
     <p id="count"></p>
